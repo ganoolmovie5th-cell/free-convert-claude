@@ -55,7 +55,7 @@ disetujui.
 
 ## Stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 3
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 
 Library konversi: `jspdf` (buat PDF), `pdf-lib` (gabung/pisah/hapus proteksi
 PDF), `pdfjs-dist` (baca/render PDF), `xlsx` (data), `fflate` (ZIP),
