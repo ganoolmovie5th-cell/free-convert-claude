@@ -26,8 +26,11 @@ export default function Privasi() {
       <h2>Data yang kami kumpulkan</h2>
       <p>
         Kami tidak meminta pendaftaran dan tidak mengumpulkan data pribadi
-        secara langsung. Kami menggunakan analitik anonim untuk mengetahui
-        jumlah kunjungan dan fitur yang dipakai.
+        secara langsung. Kami memakai Google Tag Manager dan Vercel Analytics
+        untuk mengetahui jumlah kunjungan dan fitur yang dipakai. Pilihan tema
+        disimpan di localStorage browser. Library konversi tertentu dimuat dari
+        cdnjs.cloudflare.com dan cdn.sheetjs.com, sehingga alamat IP kamu terlihat
+        oleh layanan tersebut.
       </p>
 
       <h2>Iklan dan cookie pihak ketiga</h2>
