@@ -96,3 +96,11 @@ Cek nilai DNS terbaru di halaman Domains Vercel — angka di atas bisa berubah.
 - Pasang pembayaran (Midtrans/Lemonsqueezy) untuk aktifkan Pro.
 - Konversi dokumen Office via engine server (LibreOffice).
 - Kompres PDF.
+
+## QA
+
+```bash
+./node_modules/.bin/tsc --noEmit
+npm run lint
+npm run build
+```
