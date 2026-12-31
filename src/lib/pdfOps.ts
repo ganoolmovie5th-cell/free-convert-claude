@@ -29,18 +29,16 @@ export function parseRanges(input: string, pageCount: number): number[] {
   for (const part of input.split(",")) {
     const token = part.trim();
     if (!token) continue;
-    const dash = token.split("-");
-    if (dash.length === 2) {
-      const a = parseInt(dash[0], 10);
-      const b = parseInt(dash[1], 10);
-      if (Number.isNaN(a) || Number.isNaN(b)) continue;
-      for (let i = a; i <= b; i++) {
-        if (i >= 1 && i <= pageCount) result.add(i - 1);
-      }
-    } else {
-      const n = parseInt(token, 10);
-      if (!Number.isNaN(n) && n >= 1 && n <= pageCount) result.add(n - 1);
-    }
+    const span = token.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (span) {
+      // Clamp to the document so "1-999999999" cannot spin for a billion iterations.
+      const from = Math.max(1, Number(span[1]));
+      const to = Math.min(pageCount, Number(span[2]));
+      for (let i = from; i <= to; i++) result.add(i - 1);
+    } else if (/^\d+$/.test(token)) {
+      const n = Number(token);
+      if (n >= 1 && n <= pageCount) result.add(n - 1);
+    } // anything else ("1-3-5", "abc", "-3") is ignored
   }
   return [...result].sort((a, b) => a - b);
 }

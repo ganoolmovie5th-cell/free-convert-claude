@@ -84,7 +84,8 @@ export const TARGETS_BY_KIND: Record<
 
 export function baseName(name: string): string {
   const i = name.lastIndexOf(".");
-  return i === -1 ? name : name.slice(0, i);
+  // i <= 0: no extension, or a dotfile like ".hidden" (keep the whole name)
+  return i <= 0 ? name : name.slice(0, i);
 }
 
 // Match a file against the kind's accept list (MIME types + extensions).

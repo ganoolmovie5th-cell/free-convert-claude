@@ -4,8 +4,10 @@ import { baseName, ConvertResult, TargetFormat } from "./types";
 // 15+ other tools that import Converter don't pay for it.
 async function readWorkbook(file: File) {
   const XLSX = await import("xlsx");
-  const buf = await file.arrayBuffer();
-  return { XLSX, wb: XLSX.read(buf, { type: "array" }) };
+  // SheetJS reads a CSV ArrayBuffer as Latin-1 ("José" -> "JosÃ©"). Decode CSV as UTF-8 text instead.
+  const isCsv = /\.csv$/i.test(file.name) || file.type === "text/csv";
+  if (isCsv) return { XLSX, wb: XLSX.read(await file.text(), { type: "string" }) };
+  return { XLSX, wb: XLSX.read(await file.arrayBuffer(), { type: "array" }) };
 }
 
 export async function convertData(

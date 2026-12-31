@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@imgly/background-removal": "1.6.0",
@@ -14,6 +15,7 @@
     "fflate": "^0.8.3",
     "jspdf": "^4.2.1",
     "next": "16.5.3",
+    "onnxruntime-web": "1.21.0-dev.20250206-d981b153d3",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^4.10.38",
     "qrcode": "^1.5.4",
@@ -32,6 +34,8 @@
     "eslint-config-next": "16.4.3",
     "postcss": "^8.5.18",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

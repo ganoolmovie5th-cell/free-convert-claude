@@ -100,7 +100,10 @@ Cek nilai DNS terbaru di halaman Domains Vercel — angka di atas bisa berubah.
 ## QA
 
 ```bash
+npm test
 ./node_modules/.bin/tsc --noEmit
 npm run lint
 npm run build
 ```
+
+Tes (vitest): base64 (UTF-8, URL-safe), `parseRanges`, gabung/pisah PDF, konversi CSV/XLSX (CSV dibaca sebagai teks UTF-8), registry tool dan artikel. `onnxruntime-web` dipasang eksplisit karena peer dependency `@imgly/background-removal` hilang jika memakai `npm i --legacy-peer-deps`.
