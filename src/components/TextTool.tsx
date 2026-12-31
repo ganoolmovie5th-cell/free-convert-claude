@@ -30,6 +30,7 @@ export default function TextTool({ mode }: { mode: Mode }) {
     try {
       setOutput(dir === "encode" ? encodeBase64(input) : decodeBase64(input));
     } catch {
+      setOutput(""); // jangan tampilkan hasil lama di samping pesan error
       setError("Teks base64 tidak valid.");
     }
   }

@@ -107,3 +107,5 @@ npm run build
 ```
 
 Tes (vitest): base64 (UTF-8, URL-safe), `parseRanges`, gabung/pisah PDF, konversi CSV/XLSX (CSV dibaca sebagai teks UTF-8), registry tool dan artikel. `onnxruntime-web` dipasang eksplisit karena peer dependency `@imgly/background-removal` hilang jika memakai `npm i --legacy-peer-deps`.
+
+Uji browser (Playwright, manual): konversi gambar (resize, rotasi, latar putih JPG), gabung/crop gambar, gambar ke PDF, PDF ke JPG/PNG, kompres/pisah/gabung PDF, watermark, tambah teks PDF, penolakan file salah tipe. Semua lulus. Pada Base64, hasil lama dikosongkan saat input tidak valid.
